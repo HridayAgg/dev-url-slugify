@@ -1,45 +1,20 @@
 ---
 id: dev-url-slugify
-title: Dev Url Slugify
-stack: python3
+title: A CLI that turns titles into URL slugs
+stack: python
+priority: 3
 status: draft
-description: "A CLI that turns titles into URL slugs"
-acceptance_criteria:
-  - CI is green on main within 2 minutes of a push.
-  - The CLI runs from a clean checkout with python -m dev_url_slugify.cli.
-  - pytest passes locally and in CI.
-  - landing page at landing/index.html for actual software only (never games), a single static file with inline CSS, no build step and no external CDN/fonts/network assets, viewable at /landing/ with python3 -m http.server; it carries the product title, what it is, who it is for, v1-only features, accurate install/run steps from the README, one concrete example and a README link, README.md links to it, and a guard test fails if it is missing or lacks the title or run instructions
+acceptance:
+  - 'Héllo Wörld!' becomes 'hello-world' and runs of punctuation collapse to one hyphen
+  - empty results (all-punctuation input) print an empty line rather than crashing
+  - `--max-length N` truncates the slug at a word boundary where possible
+  - `python3 -m pytest` covers transliteration, collapsing, trimming and truncation
 ---
 
-# Dev Url Slugify
+## What it is
 
-## Problem
+A small CLI that reads lines (or a whole file) and prints URL slugs: lowercase, transliterate common accents, collapse non-alphanumeric runs to single hyphens, trim edge hyphens.
 
-<!-- What problem does this product solve? One or two paragraphs. -->
+## Prove
 
-## Users
-
-<!-- Who uses it, and in what situation? -->
-
-## Scope (v1)
-
-<!-- Bullet the smallest thing that is useful. Nothing aspirational. -->
-
-## Non-goals
-
-<!-- What this product deliberately does not do. -->
-
-## Acceptance criteria
-
-- [ ] CI is green on `main` within 2 minutes of a push.
-- [ ] The CLI runs from a clean checkout:
-      `PYTHONPATH=src python -m dev_url_slugify.cli Tester`
-- [ ] `python -m pytest` passes locally and in CI.
-- [ ] `README.md` explains how to run it.
-- [ ] landing page at landing/index.html (actual software only, never games): single static file, inline CSS, no build or network assets; title, what it is, who it is for, v1-only features, accurate install/run steps, one example, README link; README.md links to it; guard test
-
-Games are excluded from the landing-page criterion; see the factory backlog template for the classification.
-
-## Open questions
-
-<!-- Anything an agent must not guess about. Ask before building. -->
+Prove: `python3 -m pytest` passes; include a README section with usage examples.
